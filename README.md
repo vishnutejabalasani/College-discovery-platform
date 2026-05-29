@@ -2,10 +2,57 @@
 
 A full-stack College Discovery Platform with features to list, search, filter, and compare colleges.
 
+## Features
+- **User Authentication**: Register and login with secure authentication.
+- **College Listing**: Browse through a comprehensive list of colleges.
+- **Detailed Information**: View specific details of a college, including courses, fees, placements, and ratings.
+- **Compare Colleges**: Compare multiple colleges side-by-side to make informed decisions.
+- **Save Colleges**: Save your favorite colleges for quick access later.
+- **Save Comparisons**: Save your college comparisons to revisit them at any time.
+- **Reviews**: Add and read reviews for colleges.
+
 ## Tech Stack
 - **Frontend**: Next.js (App Router), Tailwind CSS, Axios, Lucide React
 - **Backend**: Node.js, Express.js, TypeScript, Prisma ORM
 - **Database**: PostgreSQL
+
+## Database Schema (Prisma)
+The application uses the following main models:
+- `User`: Manages user accounts and authentication.
+- `College`: Stores comprehensive details about colleges.
+- `Review`: Allows users to post ratings and comments for colleges.
+- `SavedCollege`: Tracks the colleges that a user has saved.
+- `Comparison`: Records the comparisons of colleges saved by a user.
+
+## Backend API Endpoints
+
+### Auth Routes (`/api/auth`)
+- `POST /register`: Register a new user.
+- `POST /login`: Login an existing user.
+
+### College Routes (`/api/colleges`)
+- `GET /`: Retrieve a list of all colleges.
+- `GET /compare`: Get details to compare multiple colleges.
+- `GET /:id`: Get detailed information of a specific college.
+
+### User Routes (`/api/users`) - Requires Authentication
+- `GET /saved`: Retrieve all saved colleges for the logged-in user.
+- `POST /save`: Save a college for the user.
+- `DELETE /unsave/:collegeId`: Remove a saved college.
+- `GET /comparisons`: Retrieve saved comparisons.
+- `POST /comparisons`: Save a new college comparison.
+
+## Project Structure
+```
+.
+├── backend/                  # Node.js + Express backend
+│   ├── prisma/               # Prisma schema and migrations
+│   └── src/                  # Source code (Controllers, Routes, Middlewares)
+├── frontend/                 # Next.js frontend application
+│   ├── public/               # Static assets
+│   └── src/                  # Source code (Pages, Components, API Calls)
+└── README.md                 # Project documentation
+```
 
 ---
 
